@@ -2,7 +2,7 @@
 
 A premium, custom-built cyberpunk developer portfolio website serving as the central hub to track and link five different technical projects.
 
-🚀 **[Live Deployment](https://hari-prasad-portfolio.netlify.app/)** | 📂 **[GitHub Repository](https://github.com/HPMISHRAA/Hari_Portfolio_TAP)**
+🚀 **[Live Deployment](https://hpmishraa.github.io/Hari_Portfolio_TAP/)** | 📂 **[GitHub Repository](https://github.com/HPMISHRAA/Hari_Portfolio_TAP)**
 
 ---
 
@@ -64,9 +64,4 @@ All submitted messages are stored inside the browser's `localStorage` as an offl
 - **How to Open**: Click the copyright text in the footer (`Designed & built by Hari Prasad · © 2026 · All rights reserved`) **exactly 5 times**.
 - **Features**: View message log list, clear submissions data, or export submissions list as a `.json` file.
 
----
 
-## ⚠️ Clone Affiliation Disclaimer
-- The clone projects listed in this portfolio (such as TaskFlow, ChatSphere, SpringStore API, etc.) are built for learning and demonstration purposes only.
-- These demonstration builds use placeholder assets, mock databases, and synthetic datasets.
-- **Disclaimer**: These applications are **not affiliated** with, sponsored by, or endorsed by any commercial enterprise, brand, or service provider mentioned. They remain standalone academic learning clones.
