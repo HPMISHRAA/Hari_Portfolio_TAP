@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hari Prasad | Full Stack Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Hari Prasad, Full Stack Developer and MCA student at CMRIT Bangalore. Specializing in React, Spring Boot, FastAPI, and AI/ML.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Custom Cursor elements -->
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- Scroll Progress Bar -->
+<div id="spb"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Hari.dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:1rem;">
+    <div class="nav-badge">● Available for Work</div>
+    <button class="hamburger" id="hamburger" onclick="toggleMob()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <a href="#about" onclick="closeMob()">About</a>
+  <a href="#skills" onclick="closeMob()">Skills</a>
+  <a href="#experience" onclick="closeMob()">Experience</a>
+  <a href="#projects" onclick="closeMob()">Projects</a>
+  <a href="#education" onclick="closeMob()">Education</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="grid-bg"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-role">Full Stack Developer &amp; Tech Enthusiast</div>
+      <h1 class="hero-name">
+        <span class="line1">Hari</span>
+        <span class="line2">Prasad.</span>
+      </h1>
+      <p class="hero-bio">
+        MCA Finalist at <strong>CMRIT Bengaluru</strong> · CGPA <strong>9.45</strong>. 
+        I build premium full-stack web applications and deep learning-powered platforms. Bridging the gap between clean code, UI design, and solving complex problems.
+      </p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-em">View Projects →</a>
+        <a href="Hari's Resume.pdf" target="_blank" rel="noopener" class="btn-ghost">📄 Full Stack Resume ↓</a>
+        <a href="#contact" class="btn-ghost">Let's Connect ↗</a>
+      </div>
+      <div class="ticker-wrap">
+        <div class="ticker-inner" id="ticker">
+          <div class="ticker-item">React.js <span class="ticker-sep">·</span></div>
+          <div class="ticker-item">Spring Boot <span class="ticker-sep">·</span></div>
+          <div class="ticker-item">FastAPI <span class="ticker-sep">·</span></div>
+          <div class="ticker-item">TensorFlow <span class="ticker-sep">·</span></div>
+          <div class="ticker-item">95% AgroVet Accuracy <span class="ticker-sep">·</span></div>
+          <div class="ticker-item">CGPA <span>9.45</span> <span class="ticker-sep">·</span></div>
+          <div class="ticker-item">Java Developer <span class="ticker-sep">·</span></div>
+          <div class="ticker-item">160 Days GFG Solver <span class="ticker-sep">·</span></div>
+          <div class="ticker-item">PostgreSQL <span class="ticker-sep">·</span></div>
+          <div class="ticker-item">Available for Work <span>●</span></div>
+          <!-- duplicate for seamless loop -->
+          <div class="ticker-item">React.js <span class="ticker-sep">·</span></div>
+          <div class="ticker-item">Spring Boot <span class="ticker-sep">·</span></div>
+          <div class="ticker-item">FastAPI <span class="ticker-sep">·</span></div>
+          <div class="ticker-item">TensorFlow <span class="ticker-sep">·</span></div>
+          <div class="ticker-item">95% AgroVet Accuracy <span class="ticker-sep">·</span></div>
+          <div class="ticker-item">CGPA <span>9.45</span> <span class="ticker-sep">·</span></div>
+          <div class="ticker-item">Java Developer <span class="ticker-sep">·</span></div>
+          <div class="ticker-item">160 Days GFG Solver <span class="ticker-sep">·</span></div>
+          <div class="ticker-item">PostgreSQL <span class="ticker-sep">·</span></div>
+          <div class="ticker-item">Available for Work <span>●</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label-top">// GPA</div>
+          <div class="stat-value em" id="s-cgpa">0.00</div>
+          <div class="stat-sub">MCA · VTU</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label-top">// Projects</div>
+          <div class="stat-value gold" id="s-proj">0</div>
+          <div class="stat-sub">Built &amp; shipped</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label-top">// Disease Classifier</div>
+          <div class="stat-value em">95%<span style="font-size:1.2rem;color:var(--text-dim)">+</span></div>
+          <div class="stat-sub">AgroVet AI Accuracy</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label-top">// Credentials</div>
+          <div class="stat-value gold" id="s-cert">0</div>
+          <div class="stat-sub">Verified certifications</div>
+        </div>
+        <div class="stat-card wide">
+          <div class="stat-label-top">// Flagship Performance</div>
+          <div class="stat-value em">Real-Time Mesh<span style="font-size:1rem;color:var(--text-dim);font-weight:400;"> Rendering</span></div>
+          <div class="stat-sub">Integrated Sim3DR for 3D Face Reconstruction</div>
+        </div>
+      </div>
+      <div class="open-badge">
+        <div class="badge-dot"></div>
+        <div class="badge-text">Immediately available · Bengaluru &amp; Remote</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="diag"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sw">
+    <p class="sec-label reveal">01 · About</p>
+    <h2 class="sec-title reveal">Who I <em>Am</em></h2>
+    <div class="about-layout">
+      <div class="about-text reveal">
+        <p>I'm <strong>Hari Prasad</strong>, a Master of Computer Applications finalist at <strong>CMRIT, Bengaluru</strong> (CGPA: 9.45). I bridge the gap between design and functionality by building scalable full-stack web applications and robust software services.</p>
+        <blockquote class="about-pull">
+          "Driven by innovation — passionate about building practical software that solves real-world problems and improves everyday life."
+        </blockquote>
+        <p>My technical work spans <strong>Full Stack Web Apps</strong>, <strong>AI/ML deep learning models</strong>, and <strong>database architectures</strong>. My flagship projects include <strong>AgroVet AI</strong> (a Plant &amp; Animal disease diagnostics platform) and <strong>3D Face Reconstruction</strong> (a deep learning pipeline rendering high-fidelity meshes from 2D images).</p>
+        <p>I am a continuous learner with verified credentials in Java OOP development, competitive coding algorithms, and data structures. I'm <strong>immediately available</strong> for developer and software analyst roles.</p>
+      </div>
+      <div class="about-cards reveal">
+        <div class="about-card">
+          <div class="ac-icon">🎓</div>
+          <div>
+            <div class="ac-title">MCA — CMRIT Bengaluru</div>
+            <div class="ac-sub">2024–2026 (VTU)</div>
+          </div>
+          <div class="ac-badge gold">CGPA 9.45</div>
+        </div>
+        <div class="about-card">
+          <div class="ac-icon">👨‍💻</div>
+          <div>
+            <div class="ac-title">Full Stack Focus</div>
+            <div class="ac-sub">React · Spring Boot · Node · REST APIs</div>
+          </div>
+          <div class="ac-badge">Core Stack</div>
+        </div>
+        <div class="about-card">
+          <div class="ac-icon">🏆</div>
+          <div>
+            <div class="ac-title">Coding Conqueror</div>
+            <div class="ac-sub">GeeksforGeeks &amp; Coding Ninjas Certifications</div>
+          </div>
+          <div class="ac-badge">Active Solver</div>
+        </div>
+        <div class="about-card">
+          <div class="ac-icon">🔬</div>
+          <div>
+            <div class="ac-title">AI &amp; Deep Learning</div>
+            <div class="ac-sub">FastAPI · TensorFlow · PyTorch · Mesh Rendering</div>
+          </div>
+          <div class="ac-badge">Research Focus</div>
+        </div>
+        <div class="about-card">
+          <div class="ac-icon">📍</div>
+          <div>
+            <div class="ac-title">Bangalore, India</div>
+            <div class="ac-sub">Open to on-site · hybrid · remote</div>
+          </div>
+          <div class="ac-badge">Available Now</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="diag"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sw">
+    <p class="sec-label reveal">02 · Skills</p>
+    <h2 class="sec-title reveal">Tech <em>Arsenal</em></h2>
+    <div class="skills-layout">
+      <div class="reveal">
+        <div class="skill-group">
+          <div class="sg-title">// Frontend Web Development</div>
+          <div class="skill-chips">
+            <span class="chip em">React.js</span>
+            <span class="chip em">JavaScript (ES6+)</span>
+            <span class="chip em">HTML5 &amp; CSS3</span>
+            <span class="chip em">Tailwind CSS</span>
+            <span class="chip">TypeScript</span>
+          </div>
+        </div>
+        <div class="skill-group" style="margin-top:2rem;">
+          <div class="sg-title">// Backend &amp; APIs</div>
+          <div class="skill-chips">
+            <span class="chip gd">Spring Boot</span>
+            <span class="chip gd">Node.js · Express.js</span>
+            <span class="chip gd">FastAPI</span>
+            <span class="chip gd">REST APIs</span>
+            <span class="chip gd">JDBC</span>
+            <span class="chip">C Programming</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="skill-group">
+          <div class="sg-title">// AI/ML &amp; Data Science</div>
+          <div class="skill-chips">
+            <span class="chip em">Python</span>
+            <span class="chip em">PyTorch</span>
+            <span class="chip em">TensorFlow</span>
+            <span class="chip em">OpenCV</span>
+            <span class="chip">Sim3DR (3D mesh)</span>
+            <span class="chip">Deep Learning</span>
+          </div>
+        </div>
+        <div class="skill-group" style="margin-top:2rem;">
+          <div class="sg-title">// Databases &amp; Developer Tools</div>
+          <div class="skill-chips">
+            <span class="chip gd">SQL · MySQL</span>
+            <span class="chip gd">PostgreSQL</span>
+            <span class="chip gd">MongoDB</span>
+            <span class="chip">Git · GitHub</span>
+            <span class="chip">VS Code</span>
+            <span class="chip">Eclipse · NetBeans</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="diag"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sw">
+    <p class="sec-label reveal">03 · Experience</p>
+    <h2 class="sec-title reveal"><em>Work</em> Experience</h2>
+    <div class="exp-list">
+      <div class="exp-item reveal">
+        <div class="exp-num">01</div>
+        <div>
+          <div class="exp-type-tag">TRAINING · JAVA FULL STACK</div>
+          <div class="exp-role">Java Full-Stack Trainee</div>
+          <div class="exp-company">TAP Academy (BTM Layout)</div>
+          <div class="exp-date">June 2026 — Present</div>
+          <ul class="exp-buls">
+            <li>Developed REST APIs using <strong>Spring Boot and JPA</strong>.</li>
+            <li>Designed optimized <strong>MySQL database schemas</strong> and implemented efficient CRUD operations.</li>
+            <li>Integrated <strong>React frontend</strong> components with backend APIs for dynamic data flows.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="diag"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sw">
+    <p class="sec-label reveal">04 · Projects</p>
+    <h2 class="sec-title reveal">What I've <em>Built</em></h2>
+
+    <div class="proj-tabs reveal">
+      <button class="proj-tab active" onclick="switchTab('all',event)">All</button>
+      <button class="proj-tab" onclick="switchTab('fullstack',event)">⚡ Full Stack &amp; Web Apps</button>
+      <button class="proj-tab" onclick="switchTab('datascience',event)">📊 AI/ML &amp; Algorithms</button>
+    </div>
+
+    <!-- FEATURED -->
+    <div class="proj-featured reveal" data-cat="fullstack">
+      <div class="pf-body">
+        <div class="pf-num">01 — FLAGSHIP · AI &amp; AgriTech</div>
+        <div class="pf-flag">✦ Featured Platform</div>
+        <div class="pf-title">AgroVet AI — Disease Diagnosis Platform</div>
+        <div class="pf-metric">✦ 95%+ classification accuracy · Deep Learning backend · Unified diagnostic interface</div>
+        <p class="pf-desc">Deep Learning-powered unified diagnostics application designed for agricultural crops and veterinary systems. Integrates computer vision models to diagnose leaf spots, animal lesions, and viral infections in seconds. Employs FastAPI for sub-100ms API inference and standard React features for farmers to upload images and read instant mitigation strategies.</p>
+        <div class="pf-tags">
+          <span class="tag e">React.js</span><span class="tag e">FastAPI</span>
+          <span class="tag g">TensorFlow</span><span class="tag g">MongoDB</span>
+          <span class="tag b">Python</span><span class="tag">REST APIs</span>
+        </div>
+        <div class="pf-links">
+          <a href="https://github.com/HPMISHRAA/AgroVet-AI" target="_blank" class="pl">🐙 GitHub Repo</a>
+        </div>
+      </div>
+      <div class="pf-visual">
+        <div class="pf-badge-corner">✦ Active Project</div>
+        <div class="pf-visual-inner">
+          <div style="display:flex;gap:1rem;align-items:center;justify-content:center;width:100%;">
+            <!-- ORIGINAL Leaf Leaf -->
+            <div style="flex:1;background:rgba(239, 68, 68, 0.05);border:1px solid rgba(239, 68, 68, 0.25);border-radius:8px;padding:1.2rem;text-align:center;">
+              <svg viewBox="0 0 80 90" width="70" height="80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Leaf outline -->
+                <path d="M40 10 C60 30, 60 70, 40 85 C20 70, 20 30, 40 10 Z" stroke="rgba(239, 68, 68, 0.6)" stroke-width="1.5" fill="rgba(239, 68, 68, 0.05)"></path>
+                <!-- Central vein -->
+                <path d="M40 10 L40 85" stroke="rgba(239, 68, 68, 0.4)" stroke-width="1.5"></path>
+                <!-- Spots representing disease -->
+                <circle cx="32" cy="40" r="3" fill="rgba(239, 68, 68, 0.8)"></circle>
+                <circle cx="48" cy="55" r="4.5" fill="rgba(239, 68, 68, 0.8)"></circle>
+                <circle cx="35" cy="65" r="2.5" fill="rgba(239, 68, 68, 0.8)"></circle>
+                <rect x="8" y="66" width="64" height="16" rx="4" fill="rgba(239,68,68,0.1)" stroke="rgba(239,68,68,0.3)" stroke-width="1"></rect>
+                <text x="40" y="77" text-anchor="middle" fill="rgba(239,68,68,0.9)" font-size="7" font-family="IBM Plex Mono">Blight Spot</text>
+              </svg>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:.6rem;color:rgba(239,68,68,0.7);margin-top:.5rem;letter-spacing:.05em;">CROP LEAF</div>
+            </div>
+            <!-- ARROW -->
+            <div style="display:flex;flex-direction:column;align-items:center;gap:.3rem;flex-shrink:0;">
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:.55rem;color:rgba(0,217,126,0.8);letter-spacing:.05em;">CNN</div>
+              <div style="color:rgba(0,217,126,0.8);font-size:1.2rem;">→</div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:.55rem;color:rgba(0,217,126,0.5);">95.2%</div>
+            </div>
+            <!-- PROCESSED Leaf -->
+            <div style="flex:1;background:rgba(0,217,126,0.04);border:1px solid rgba(0,217,126,0.25);border-radius:8px;padding:1.2rem;text-align:center;">
+              <svg viewBox="0 0 80 90" width="70" height="80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M40 10 C60 30, 60 70, 40 85 C20 70, 20 30, 40 10 Z" stroke="rgba(0,217,126,0.5)" stroke-width="1.5" fill="rgba(0,217,126,0.04)"></path>
+                <path d="M40 10 L40 85" stroke="rgba(0,217,126,0.3)" stroke-width="1.5"></path>
+                <!-- bounding box around spot -->
+                <rect x="25" y="32" width="14" height="15" rx="2" stroke="var(--emerald)" stroke-width="1" stroke-dasharray="2,2"></rect>
+                <text x="32" y="30" fill="var(--emerald)" font-size="6" font-family="IBM Plex Mono">LESI</text>
+                <rect x="8" y="66" width="64" height="16" rx="4" fill="rgba(0,217,126,0.07)" stroke="rgba(0,217,126,0.4)" stroke-width="1"></rect>
+                <text x="40" y="77" text-anchor="middle" fill="rgba(0,217,126,0.9)" font-size="7" font-family="IBM Plex Mono">Healthy: No</text>
+              </svg>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:.6rem;color:rgba(0,217,126,0.7);margin-top:.5rem;letter-spacing:.05em;">DIAGNOSED</div>
+            </div>
+          </div>
+          <div style="margin-top:1.2rem;font-family:'IBM Plex Mono',monospace;font-size:.65rem;color:rgba(0,217,126,0.6);text-align:center;">
+            Model: <span style="color:var(--emerald);font-weight:600;">ResNet-50</span> &nbsp;·&nbsp; Latency: 42ms &nbsp;·&nbsp; <span style="color:var(--gold);">Ready for Production</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GRID -->
+    <div class="proj-grid" id="proj-grid">
+
+      <div class="proj-divider" data-cat="datascience"><span>📊 AI/ML &amp; Algorithms (Core Builds)</span></div>
+
+      <div class="proj-card reveal" data-cat="datascience">
+        <div class="pc-cat">AI/ML · Deep Learning · Computer Vision</div>
+        <div class="pc-num">02</div>
+        <div class="pc-title">3D Face Reconstruction Pipeline</div>
+        <div class="pc-metric">✦ High-fidelity 3D meshes · FaceVerse integration · Sim3DR renderer</div>
+        <p class="pc-desc">Advanced PyTorch-based pipeline converting static 2D portrait images into dense, realistic 3D face models. Integrates FaceVerse models and utilizes Sim3DR for real-time 3D coordinate mesh mapping and rendering.</p>
+        <div class="pc-tags">
+          <span class="tag b">Python</span>
+          <span class="tag b">PyTorch</span>
+          <span class="tag e">OpenCV</span>
+          <span class="tag e">Sim3DR</span>
+        </div>
+        <div class="pc-links">
+          <a href="https://github.com/HPMISHRAA/2d_to_3d" target="_blank" class="pl">🐙 GitHub</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal" data-cat="datascience">
+        <div class="pc-cat">Web App · Generative AI · OCR</div>
+        <div class="pc-num">03</div>
+        <div class="pc-title">Formify PDF — Google Form Generator</div>
+        <div class="pc-metric">✦ Gemini AI API · PDF Parsing · Auto Google Form generation</div>
+        <p class="pc-desc">React &amp; TypeScript web application that parses multiple-choice questionnaires from images or PDF files and auto-generates dynamic Google Forms instantly using Gemini AI models.</p>
+        <div class="pc-tags">
+          <span class="tag b">React.js</span>
+          <span class="tag b">TypeScript</span>
+          <span class="tag e">Gemini AI</span>
+          <span class="tag e">Google API</span>
+        </div>
+        <div class="pc-links">
+          <a href="https://github.com/HPMISHRAA/PDF_to_GOOGLE_FORM" target="_blank" class="pl">🐙 GitHub</a>
+          <a href="https://pdf-to-googleform.netlify.app/" target="_blank" class="pl live">🔗 Live ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-card reveal" data-cat="datascience">
+        <div class="pc-cat">Web App · Logic Building · EdTech</div>
+        <div class="pc-num">04</div>
+        <div class="pc-title">PatternCode Platform</div>
+        <div class="pc-metric">✦ Interactive logic builder · 50+ programming patterns</div>
+        <p class="pc-desc">EdTech compiler application tailored for programming novices. Provides logic-building sandboxes and tests to practice nested loop structures and character array pattern formatting.</p>
+        <div class="pc-tags">
+          <span class="tag b">React</span>
+          <span class="tag b">Node.js</span>
+          <span class="tag e">PostgreSQL</span>
+          <span class="tag">TailwindCSS</span>
+        </div>
+        <div class="pc-links">
+          <a href="https://github.com/HPMISHRAA/patterncode" target="_blank" class="pl">🐙 GitHub</a>
+          <a href="https://patterncode-six.vercel.app/" target="_blank" class="pl live">🔗 Live ↗</a>
+        </div>
+      </div>
+
+      <div class="proj-divider" data-cat="fullstack"><span>⚡ Full Stack &amp; Enterprise Systems</span></div>
+
+      <div class="proj-card reveal" data-cat="fullstack">
+        <div class="pc-cat">Desktop App · Java Core</div>
+        <div class="pc-num">05</div>
+        <div class="pc-title">ATM Management System</div>
+        <div class="pc-metric">✦ Java Swing interface · Secure JDBC authentication</div>
+        <p class="pc-desc">Secure banking terminal simulation built in Java Swing. Handles multi-user sessions, pin changes, deposits, card balances, and logging withdrawals inside MySQL databases.</p>
+        <div class="pc-tags">
+          <span class="tag b">Java</span>
+          <span class="tag b">Swing UI</span>
+          <span class="tag e">MySQL</span>
+          <span class="tag e">JDBC</span>
+        </div>
+        <div class="pc-links">
+          <a href="https://github.com/HPMISHRAA/ATM-Management-System" target="_blank" class="pl">🐙 GitHub</a>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</section>
+
+<div class="diag"></div>
+
+<!-- EDUCATION + CERTS -->
+<section id="education">
+  <div class="sw">
+    <p class="sec-label reveal">05 · Education &amp; Credentials</p>
+    <h2 class="sec-title reveal">Academic <em>Journey</em></h2>
+    <div class="edu-layout">
+      <div class="reveal">
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2024 — 2026 (Expected)</div>
+            <div class="tl-degree">Master of Computer Applications (MCA)</div>
+            <div class="tl-college">CMR Institute of Technology, Bangalore · VTU</div>
+            <div class="tl-grade">CGPA: 9.45 / 10.00</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2020 — 2023</div>
+            <div class="tl-degree">Bachelor of Science in Computer Science (B.Sc CS)</div>
+            <div class="tl-college">C. M. Science College, Darbhanga · LNMU</div>
+            <div class="tl-grade">Percentage: 72%</div>
+            <div class="rank-pill">🏆 Core Computer Science Foundation</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2018 — 2020</div>
+            <div class="tl-degree">Senior Secondary (12th Science)</div>
+            <div class="tl-college">Jawahar Navodaya Vidyalaya, Darbhanga</div>
+            <div class="tl-grade">Percentage: 80.4%</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-date">2018</div>
+            <div class="tl-degree">Secondary School (10th)</div>
+            <div class="tl-college">Jawahar Navodaya Vidyalaya, Darbhanga</div>
+            <div class="tl-grade">Percentage: 84.0%</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div style="font-family:var(--font-mono);font-size:.68rem;color:var(--gold);letter-spacing:.15em;text-transform:uppercase;margin-bottom:1.2rem;display:flex;align-items:center;gap:.8rem;">
+          <span style="width:20px;height:1px;background:var(--gold);display:inline-block;"></span>Certifications
+        </div>
+        <div class="cert-mini-grid">
+          <div class="cert-mini">
+            <div class="cm-issuer" style="color:#4285f4;">Udemy</div>
+            <div class="cm-title">Java Certification Course</div>
+            <div class="cm-date">Object-Oriented Programming &amp; Backend Dev</div>
+          </div>
+          <div class="cert-mini">
+            <div class="cm-issuer" style="color:#f5c542;">Coding Ninjas</div>
+            <div class="cm-title">Level 1 &amp; 2 Conqueror - Ninja Slayground</div>
+            <div class="cm-date">Data Structures, Algorithms &amp; Logic Building</div>
+          </div>
+          <div class="cert-mini">
+            <div class="cm-issuer" style="color:#00d97e;">GeeksforGeeks</div>
+            <div class="cm-title">160 Days of Problem Solving</div>
+            <div class="cm-date">Continuous logic practicing &amp; daily challenges</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="diag"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sw">
+    <p class="sec-label reveal">06 · Contact</p>
+    <h2 class="sec-title reveal">Let's <em>Connect</em></h2>
+    <div class="contact-layout">
+      <div class="reveal">
+        <div class="avail-strip">
+          <div class="avail-dot"></div>
+          <div class="avail-txt">Available for projects · Bangalore &amp; Remote · Fast Response</div>
+        </div>
+        <h3>Open to Opportunities</h3>
+        <p>Seeking developer, software analyst, or full stack engineer internships and full-time roles. I bring strong programming logic, algorithms, and practical web experience.</p>
+        <div class="contact-links-list">
+          <a href="https://mail.google.com/mail/?view=cm&amp;to=haripd2261@gmail.com" target="_blank" rel="noopener" class="cl">
+            <div class="cl-icon">✉️</div>
+            <div><div class="cl-label">// Email</div><div class="cl-val">haripd2261@gmail.com</div></div>
+          </a>
+          <a href="tel:+919905839180" class="cl">
+            <div class="cl-icon">📞</div>
+            <div><div class="cl-label">// Phone</div><div class="cl-val">+91 99058 39180</div></div>
+          </a>
+          <a href="https://github.com/HPMISHRAA" target="_blank" class="cl">
+            <div class="cl-icon">🐙</div>
+            <div><div class="cl-label">// GitHub</div><div class="cl-val">HPMISHRAA</div></div>
+          </a>
+        </div>
+        <div class="roles-row">
+          <div class="role-tag">💻 Full Stack Dev</div>
+          <div class="role-tag">☕ Java Developer</div>
+          <div class="role-tag">🤖 ML Engineer</div>
+          <div class="role-tag">🧩 Logic Solver</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <form class="contact-form" id="cf" action="https://script.google.com/macros/s/AKfycbwcFgKxlyr_3rZHHp7jCR8ouMnVdZWY0oBWTyGSOGzGWGVTy_WMn4Nv-8MUbimUAUOT/exec" method="POST" onsubmit="handleSubmit(event)">
+          <div class="frow">
+            <div class="fgroup"><label class="flabel">// Name</label><input type="text" name="name" class="finput" placeholder="Your name" required></div>
+            <div class="fgroup"><label class="flabel">// Email</label><input type="email" name="email" class="finput" placeholder="your@email.com" required></div>
+          </div>
+          <div class="fgroup"><label class="flabel">// Subject</label><input type="text" name="subject" class="finput" placeholder="Job / Project / Discussion" required></div>
+          <div class="fgroup"><label class="flabel">// Message</label><textarea name="message" class="ftextarea" placeholder="Hi Hari, I came across your portfolio..." required></textarea></div>
+          <button type="submit" class="fsub-btn"><span id="fsub-txt">Send Message</span><span>→</span></button>
+          <div class="fstatus" id="fstatus"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-left">Designed &amp; built by <span>Hari Prasad</span> · © 2026 · All rights reserved</div>
+  <div class="footer-right">MCA · CMRIT Bengaluru · Full Stack Developer · Available</div>
+</footer>
+
+<!-- Submissions Dashboard Modal -->
+<div id="submissionsModal" class="modal-overlay">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 class="modal-title">Submissions Dashboard</h2>
+      <button class="modal-close" onclick="closeSubmissionsModal()">&times;</button>
+    </div>
+    <div class="modal-body" id="modalBody">
+      <!-- Submissions loaded via JS -->
+    </div>
+    <div class="modal-actions">
+      <button class="btn-danger" onclick="clearSubmissions()">Clear All</button>
+      <button class="btn-secondary" onclick="exportSubmissions()">Export JSON</button>
+      <button class="btn-secondary" style="margin-left: auto;" onclick="closeSubmissionsModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── CURSOR ───
+const cur = document.getElementById('cur'), ring = document.getElementById('cur-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+if (!window.matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX;
+    my = e.clientY;
+    cur.style.left = mx + 'px';
+    cur.style.top = my + 'px';
+  });
+  (function ani() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(ani);
+  })();
+  document.querySelectorAll('a, button, .proj-card, .exp-item, .about-card, .cert-mini, .stat-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cur.style.width = '18px';
+      cur.style.height = '18px';
+      ring.style.width = '54px';
+      ring.style.height = '54px';
+    });
+    el.addEventListener('mouseleave', () => {
+      cur.style.width = '10px';
+      cur.style.height = '10px';
+      ring.style.width = '36px';
+      ring.style.height = '36px';
+    });
+  });
+}
+
+// ─── SCROLL ───
+window.addEventListener('scroll', () => {
+  const p = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('spb').style.width = p + '%';
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ─── MOBILE MENU ───
+function toggleMob() {
+  const m = document.getElementById('mobMenu'), h = document.getElementById('hamburger');
+  m.classList.toggle('open');
+  h.classList.toggle('open');
+  document.body.style.overflow = m.classList.contains('open') ? 'hidden' : '';
+}
+function closeMob() {
+  document.getElementById('mobMenu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ─── REVEAL ON SCROLL ───
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 60);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ─── COUNTER ───
+let counted = false;
+const cntObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !counted) {
+      counted = true;
+      function cnt(el, target, suf, dec = 0) {
+        let curVal = 0;
+        const step = target / 60;
+        const t = setInterval(() => {
+          curVal = Math.min(curVal + step, target);
+          el.textContent = dec ? curVal.toFixed(2) + suf : Math.round(curVal) + suf;
+          if (curVal >= target) clearInterval(t);
+        }, 16);
+      }
+      const c = document.getElementById('s-cgpa'), p = document.getElementById('s-proj'), ce = document.getElementById('s-cert');
+      if (c) cnt(c, 9.45, '', 2);
+      if (p) cnt(p, 5, '+');
+      if (ce) cnt(ce, 3, '+');
+    }
+  });
+}, { threshold: 0.5 });
+const hs = document.querySelector('.hero-right');
+if (hs) cntObs.observe(hs);
+
+// ─── PROJECT TABS ───
+function switchTab(cat, ev) {
+  document.querySelectorAll('.proj-tab').forEach(t => t.classList.remove('active'));
+  if (ev) ev.target.classList.add('active');
+  document.querySelectorAll('#proj-grid .proj-card, #proj-grid .proj-divider').forEach(el => {
+    if (cat === 'all') {
+      el.classList.remove('hidden');
+    } else {
+      el.classList.toggle('hidden', el.dataset.cat !== cat);
+    }
+  });
+  const feat = document.querySelector('.proj-featured');
+  if (feat) {
+    feat.style.display = (cat === 'datascience') ? 'none' : 'grid';
+  }
+}
+
+// ─── CONTACT FORM ───
+async function handleSubmit(e) {
+  e.preventDefault();
+  const form = document.getElementById('cf'), st = document.getElementById('fstatus'), btn = document.getElementById('fsub-txt');
+  const d = {
+    name: form.name.value.trim(),
+    email: form.email.value.trim(),
+    subject: form.subject.value.trim(),
+    message: form.message.value.trim(),
+    timestamp: new Date().toLocaleString()
+  };
+  if (!d.name || !d.email || !d.message) {
+    st.textContent = '✗ Please fill all fields.';
+    st.className = 'fstatus err';
+    st.style.display = 'block';
+    return;
+  }
+  btn.textContent = 'Sending...';
+  form.querySelector('.fsub-btn').disabled = true;
+
+  // Save to local backup database first
+  let list = [];
+  try {
+    list = JSON.parse(localStorage.getItem('portfolio_subs') || '[]');
+  } catch {}
+  list.push(d);
+  localStorage.setItem('portfolio_subs', JSON.stringify(list));
+
+  try {
+    const r = await fetch(form.action, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'text/plain'
+      },
+      body: JSON.stringify({
+        name: d.name,
+        email: d.email,
+        subject: d.subject,
+        message: d.message
+      })
+    });
+    if (r.ok) {
+      try {
+        const res = await r.json();
+        if (res.result === 'success') {
+          st.textContent = '✓ Message sent! I\'ll reply within 24 hours.';
+          st.className = 'fstatus ok';
+          form.reset();
+        } else {
+          st.textContent = '✗ Script Error: ' + (res.error || 'Failed to send.');
+          st.className = 'fstatus err';
+        }
+      } catch (err) {
+        st.textContent = '✓ Message sent! I\'ll reply within 24 hours.';
+        st.className = 'fstatus ok';
+        form.reset();
+      }
+    } else {
+      st.textContent = '✓ Message saved locally! (Endpoint not configured)';
+      st.className = 'fstatus ok';
+      form.reset();
+    }
+  } catch {
+    st.textContent = '✓ Message saved locally! (Offline backup activated)';
+    st.className = 'fstatus ok';
+    form.reset();
+  } finally {
+    st.style.display = 'block';
+    btn.textContent = 'Send Message';
+    form.querySelector('.fsub-btn').disabled = false;
+  }
+}
+
+// ─── SUBMISSIONS DASHBOARD MODAL LOGIC ───
+let copyrightClicks = 0;
+const footerCopyright = document.querySelector('.footer-left');
+if (footerCopyright) {
+  footerCopyright.style.userSelect = 'none';
+  footerCopyright.addEventListener('click', () => {
+    copyrightClicks++;
+    if (copyrightClicks >= 5) {
+      copyrightClicks = 0;
+      openSubmissionsModal();
+    }
+  });
+}
+
+function openSubmissionsModal() {
+  const modal = document.getElementById('submissionsModal');
+  if (modal) {
+    renderSubmissions();
+    modal.classList.add('open');
+  }
+}
+
+function closeSubmissionsModal() {
+  const modal = document.getElementById('submissionsModal');
+  if (modal) {
+    modal.classList.remove('open');
+  }
+}
+
+function renderSubmissions() {
+  const body = document.getElementById('modalBody');
+  if (!body) return;
+  let list = [];
+  try {
+    list = JSON.parse(localStorage.getItem('portfolio_subs') || '[]');
+  } catch {}
+
+  if (list.length === 0) {
+    body.innerHTML = '<div style="text-align:center;color:var(--text-dim);font-family:var(--font-mono);padding:2rem;">No submissions found in LocalStorage.</div>';
+    return;
+  }
+
+  body.innerHTML = list.map((item, idx) => `
+    <div class="sub-card">
+      <div class="sub-meta">
+        <span>#${String(idx + 1).padStart(2, '0')} · ${item.name} (${item.email})</span>
+        <span>${item.timestamp || 'N/A'}</span>
+      </div>
+      <div class="sub-subject">${item.subject}</div>
+      <div class="sub-text">${item.message}</div>
+    </div>
+  `).join('');
+}
+
+function clearSubmissions() {
+  if (confirm('Are you sure you want to clear all local backup submissions?')) {
+    localStorage.removeItem('portfolio_subs');
+    renderSubmissions();
+  }
+}
+
+function exportSubmissions() {
+  let list = [];
+  try {
+    list = JSON.parse(localStorage.getItem('portfolio_subs') || '[]');
+  } catch {}
+  if (list.length === 0) {
+    alert('No submissions to export!');
+    return;
+  }
+  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(list, null, 2));
+  const dlAnchorElem = document.createElement('a');
+  dlAnchorElem.setAttribute("href", dataStr);
+  dlAnchorElem.setAttribute("download", "portfolio_submissions.json");
+  dlAnchorElem.click();
+}
+</script>
+</body>
+</html>
