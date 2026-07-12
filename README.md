@@ -2,7 +2,7 @@
 
 A premium, custom-built cyberpunk developer portfolio website serving as the central hub to track and link five different technical projects.
 
-🚀 **[Live Deployment](https://hari-prasad-portfolio.netlify.app/)** | 📂 **[GitHub Repository](https://github.com/HPMISHRAA/Portfolio)**
+🚀 **[Live Deployment](https://hari-prasad-portfolio.netlify.app/)** | 📂 **[GitHub Repository](https://github.com/HPMISHRAA/Hari_Portfolio_TAP)**
 
 ---
 
